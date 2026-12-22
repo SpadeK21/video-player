@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>视频播放</title>
+  <style>
+    body { margin: 0; min-height: 100vh; background: #111; color: #eee;
+           display: flex; align-items: center; justify-content: center;
+           font-family: system-ui, "Microsoft YaHei", sans-serif; }
+    .box { width: min(92vw, 1200px); display: grid;
+           grid-template-columns: minmax(0, 1fr) 200px; gap: 20px; }
+    video { width: 100%; aspect-ratio: 16/9; background: #000;
+            border-radius: 10px; display: block; }
+    aside { background: #1b1d21; border-radius: 10px; padding: 20px; }
+    aside h1 { font-size: 16px; margin: 0 0 8px; }
+    aside p { font-size: 13px; color: #999; margin: 0; line-height: 1.7; }
+    @media (max-width: 780px) { .box { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <!-- 与本页面同文件夹的 movie.mp4 -->
+    <video controls playsinline preload="metadata" src="movie.mp4">
+      你的浏览器不支持 HTML5 视频播放。
+    </video>
+    <aside>
+      <h1>视频播放</h1>
+      <p>文件：movie.mp4<br>空格键播放/暂停</p>
+    </aside>
+  </div>
+  <script>
+    const v = document.querySelector('video');
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space' && e.target === document.body) {
+        e.preventDefault(); v.paused ? v.play() : v.pause();
+      }
+    });
+  </script>
+</body>
+</html>
